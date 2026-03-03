@@ -9,8 +9,8 @@ export async function http(path, options = {}) {
     ...options,
   });
 
-  const contentType = res.headers.get("content-type") || "";
-  const body = contentType.includes("application/json")
+  const ct = res.headers.get("content-type") || "";
+  const body = ct.includes("application/json")
     ? await res.json().catch(() => null)
     : await res.text().catch(() => "");
 
@@ -21,6 +21,5 @@ export async function http(path, options = {}) {
         : body?.message || body?.error || JSON.stringify(body);
     throw new Error(`HTTP ${res.status} - ${msg}`);
   }
-
   return body;
 }
